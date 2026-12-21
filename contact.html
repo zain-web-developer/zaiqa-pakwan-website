@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Zaiqa Pakwan</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .contact-section {
+            padding: 4rem 20px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--primary);
+        }
+
+        .info-card h2 {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #333;
+            padding-bottom: 1rem;
+        }
+
+        .detail-row {
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .detail-icon {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 400px;
+            border: 0;
+            border-radius: 8px;
+            filter: grayscale(0.5) contrast(1.2);
+        }
+
+        .form-box {
+            background: #111;
+            padding: 2rem;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">ZAIQA PAKWAN</a>
+            <div class="mobile-toggle">☰</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="full-menu.html" target="_blank">Print Menu</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="cart.html" class="cart-icon">Cart <span class="cart-count">0</span></a></li>
+            </ul>
+    </nav>
+
+    <div class="contact-section">
+        <div class="contact-grid">
+            <div class="info-card">
+                <h2>Get in Touch</h2>
+                <div class="detail-row">
+                    <span class="detail-icon">📍</span>
+                    <div>
+                        <strong>Address:</strong><br>
+                        Shah Faisal Ave, Moria Khan Goth<br>
+                        Shah Faisal Colony, Karachi 75200
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-icon">📞</span>
+                    <div>
+                        <strong>Phone:</strong><br>
+                        0300 3379801
+                    </div>
+                </div>
+
+                <h3 style="margin-top:2rem; color:var(--primary);">Hours</h3>
+                <ul class="hours-list">
+                    <li><span>Monday</span> <span>9:00 am - 10:00 pm</span></li>
+                    <li><span>Tuesday</span> <span>9:00 am - 10:00 pm</span></li>
+                    <li><span>Wednesday</span> <span>9:00 am - 10:00 pm</span></li>
+                    <li><span>Thursday</span> <span>9:00 am - 10:00 pm</span></li>
+                    <li><span>Friday</span> <span>9:00 am - 10:00 pm</span></li>
+                    <li><span>Saturday</span> <span>9:00 am - 10:00 pm</span></li>
+                    <li><span>Sunday</span> <span>9:00 am - 10:00 pm</span></li>
+                </ul>
+                <p style="margin-top:1rem; font-size:0.9rem; color:#888;">Note: Hours might differ on Public Holidays
+                    (e.g. Kashmir Day).</p>
+            </div>
+
+            <div>
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14479.802319451995!2d67.155!3d24.865!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33a3e636b12a5%3A0x62913166540195e7!2sShah%20Faisal%20Colony%2C%20Karachi!5e0!3m2!1sen!2s!4v1645000000000!5m2!1sen!2s"
+                    class="map-frame" allowfullscreen="" loading="lazy"></iframe>
+
+                <div class="form-box" style="margin-top: 2rem;">
+                    <h3 style="color:var(--primary); margin-bottom:1rem;">Send us a message</h3>
+                    <form onsubmit="alert('Message Sent!'); return false;">
+                        <input type="text" placeholder="Name" style="width:100%; padding:10px; margin-bottom:10px;"
+                            required>
+                        <textarea placeholder="Message"
+                            style="width:100%; padding:10px; height:100px; margin-bottom:10px;" required></textarea>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container" style="text-align:center;">
+            <p>&copy; 2026 Zaiqa Pakwan</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

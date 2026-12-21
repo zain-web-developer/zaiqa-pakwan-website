@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - Zaiqa Pakwan</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .page-header {
+            background-color: var(--card-bg);
+            padding: 3rem 0;
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .cart-container {
+            margin: 4rem auto;
+            max-width: 900px;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            border: 1px solid #333;
+        }
+
+        .cart-header-row {
+            display: grid;
+            grid-template-columns: 3fr 1fr 1fr 1fr;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--primary);
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 3fr 1fr 1fr 1fr;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .item-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .item-thumb {
+            width: 60px;
+            height: 60px;
+            border-radius: 4px;
+            object-fit: cover;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qty-btn {
+            background: #333;
+            color: #fff;
+            border: none;
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .qty-btn:hover {
+            background: var(--primary);
+            color: #000;
+        }
+
+        .cart-summary {
+            margin-top: 2rem;
+            text-align: right;
+            border-top: 2px solid var(--primary);
+            padding-top: 2rem;
+        }
+
+        .total-price {
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .cart-header-row {
+                display: none;
+            }
+
+            .cart-item {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                text-align: center;
+                background: rgba(0, 0, 0, 0.2);
+                padding: 1rem;
+                margin-bottom: 1rem;
+            }
+
+            .item-info {
+                flex-direction: column;
+            }
+
+            .qty-controls {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">ZAIQA PAKWAN</a>
+            <div class="mobile-toggle">☰</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="full-menu.html" target="_blank">Print Menu</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="cart.html" class="active cart-icon">Cart <span class="cart-count">0</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Shopping Cart</h1>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="cart-container" id="cart-container">
+            <!-- Populated JS -->
+        </div>
+
+        <div class="cart-summary" id="cart-summary" style="display:none;">
+            <div class="total-price" id="cart-total">Total: Rs. 0</div>
+            <p>Payment Method: <strong>Cash on Delivery Only</strong></p>
+            <br>
+            <button class="btn" onclick="checkout()">Place Order</button>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        const container = document.getElementById('cart-container');
+        const summary = document.getElementById('cart-summary');
+        const totalEl = document.getElementById('cart-total');
+
+        function renderCartPage() {
+            const cart = getCart();
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="text-align:center; font-size:1.2rem;">Your cart is empty. <br><br><a href="menu.html" class="btn">Browse Menu</a></p>';
+                summary.style.display = 'none';
+                return;
+            }
+
+            let html = `
+                <div class="cart-header-row">
+                    <div>Item</div>
+                    <div>Price</div>
+                    <div>Quantity</div>
+                    <div>Total</div>
+                </div>
+            `;
+
+            let grandTotal = 0;
+
+            cart.forEach(item => {
+                const total = item.price * item.qty;
+                grandTotal += total;
+                html += `
+                    <div class="cart-item">
+                        <div class="item-info">
+                            <img src="${item.image}" class="item-thumb" alt="${item.name}">
+                            <span>${item.name}</span>
+                        </div>
+                        <div>Rs. ${item.price}</div>
+                        <div class="qty-controls">
+                            <button class="qty-btn" onclick="updateQty(${item.id}, -1)">-</button>
+                            <span>${item.qty}</span>
+                            <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+                        </div>
+                        <div style="color:var(--primary); font-weight:bold;">Rs. ${total}</div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+            totalEl.innerText = `Total: Rs. ${grandTotal}`;
+            summary.style.display = 'block';
+        }
+
+        // Listen for updates
+        window.addEventListener('cartUpdated', renderCartPage);
+
+        // Initial Render
+        renderCartPage();
+
+        function checkout() {
+            if (confirm('Confirm Order via Cash on Delivery?')) {
+                alert('Order Placed Successfully! We will call you at 0300 3379801 to confirm.');
+                clearCart();
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+
+</html>

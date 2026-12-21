@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaiqa Pakwan - Royal Authentic Taste</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1541544744-5cb6847b2c0d?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .services-section {
+            padding: 5rem 0;
+            background: var(--card-bg);
+            text-align: center;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .featured-dishes {
+            padding: 5rem 0;
+            background: var(--dark);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">ZAIQA PAKWAN</a>
+            <div class="mobile-toggle">☰</div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="full-menu.html" target="_blank">Print Menu</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="cart.html" class="cart-icon">Cart <span class="cart-count">0</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container hero-content">
+            <h1>Zaiqa Pakwan</h1>
+            <p>Experience the Royal Taste of Tradition</p>
+            <div style="display: flex; gap: 20px; justify-content: center;">
+                <a href="menu.html" class="btn">Order Now</a>
+                <a href="menu.html" class="btn btn-secondary">View Menu</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="services-section">
+        <div class="container">
+            <h2 class="section-title" style="font-size: 2.5rem;">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">💵</div>
+                    <h3>Cash Only</h3>
+                    <p>We accept cash payments to keep our operations fast and efficient.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🍽️</div>
+                    <h3>All You Can Eat</h3>
+                    <p>Enjoy our special buffet service on weekends. Eat to your heart's content.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌳</div>
+                    <h3>Outdoor Seating</h3>
+                    <p>Experience the cool breeze and lovely atmosphere with our outdoor dining.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-dishes">
+        <div class="container">
+            <h2 class="section-title">Customer Favorites</h2>
+            <div class="services-grid">
+                <!-- Hardcoded top 3 for display -->
+                <div class="service-card" style="padding:0; overflow:hidden;">
+                    <img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=600"
+                        alt="Biryani" style="width:100%; height:250px; object-fit:cover;">
+                    <div style="padding:1.5rem;">
+                        <h3>Beef Biryani</h3>
+                        <p>Aromatic basmati rice cooked with tender beef and special spices.</p>
+                    </div>
+                </div>
+                <div class="service-card" style="padding:0; overflow:hidden;">
+                    <img src="images/download (5).jpg"
+                        alt="Tikka" style="width:100%; height:250px; object-fit:cover;">
+                    <div style="padding:1.5rem;">
+                        <h3>Chicken Tikka</h3>
+                        <p>Smoky, juicy, and spicy chicken tikka grilled to perfection.</p>
+                    </div>
+                </div>
+                <div class="service-card" style="padding:0; overflow:hidden;">
+                    <img src="images/download.jpg"
+                        alt="Halwa" style="width:100%; height:250px; object-fit:cover;">
+                    <div style="padding:1.5rem;">
+                        <h3>Gajar Ka Halwa</h3>
+                        <p>Traditional carrot pudding made with milk, khoya, and dry fruits.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>ZAIQA PAKWAN</h3>
+                    <p>Shah Faisal Ave, Moria Khan Goth</p>
+                    <p>Shah Faisal Town, Karachi</p>
+                    <p><strong>Phone:</strong> 0300 3379801</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="menu.html">Full Menu</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Opening Hours</h3>
+                    <p>Sat - Fri: 9:00 AM – 10:00 PM</p>
+                    <p style="font-size:0.9rem; color: var(--primary);">*Hours may differ on Kashmir Day</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Zaiqa Pakwan. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
